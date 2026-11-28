@@ -165,6 +165,10 @@ spenetctl t1l status
 
 ### Back up, restore or copy a configuration
 
+Export the configuration before a firmware update, with an up-to-date `spenetctl`: a firmware whose
+settings format or application changed starts from the defaults (`spenetctl status` says so), and
+`config import` brings them back.
+
 ```bash
 spenetctl config export my-setup.json        # `-` prints it instead
 spenetctl config import my-setup.json --dry-run    # check only

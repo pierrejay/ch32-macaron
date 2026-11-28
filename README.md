@@ -119,47 +119,24 @@ Host tests, no board needed (Python 3.11 or newer): `python3 tools/native/run_te
 
 ## Flash
 
-The firmware starts at Flash address 0, without a bootloader. Settings live in the last 4 KiB page
-(`0x0802F000`); writing a new image leaves them in place. Update `spenetctl` first (an older one
-may not read a newer firmware's console), then export the settings
-(`spenetctl config export settings.json`): a firmware whose settings format or application
-changed starts from the defaults, which `spenetctl status` reports, and `spenetctl config import settings.json` brings
-them back. Going back to an
-older firmware can drop a setting it does not know: a T1L link set to `1.0-only`, for example,
-returns to its defaults (autonegotiation, automatic role, 2.4 Vpp allowed).
+The firmware starts at Flash address 0, without a bootloader. Writing a new image keeps the
+settings: export them before an update, as the
+[`spenetctl` guide](cli/spenetctl/README.md#back-up-restore-or-copy-a-configuration) shows.
 
 Flash with a WCH-LinkE probe and [probe-rs](https://probe.rs), naming the chip with the 192 KiB
 Flash / 128 KiB RAM split (`CH32V307WCU6_c192_r128` for the WCU6 boards, `CH32V307VCT6_c192_r128`
-for the development board).
-
-Once per chip, write the option bytes that select that split: the firmware needs the 128 KiB of
-RAM. [`tools/option-bytes.bin`](tools/option-bytes.bin) holds them, each byte followed by its
-complement: no read protection (`a5`), the split (`3f`), the data bytes and write protection left
-blank (`ff`).
+for the development board). Once per chip, write the option bytes that select that split
+([`tools/option-bytes.bin`](tools/option-bytes.bin)), then the firmware; the split takes effect at
+the reset:
 
 ```bash
 probe-rs download --chip CH32V307WCU6_c192_r128 --binary-format bin --base-address 0x1ffff800 tools/option-bytes.bin
-```
-
-Then the firmware. The split takes effect at the reset:
-
-```bash
 probe-rs download --chip CH32V307WCU6_c192_r128 target/riscv32imfc-ch32v307/release/switch-t1l-t1s
 probe-rs reset --chip CH32V307WCU6_c192_r128
 ```
 
-[`tools/flash_split`](tools/flash_split/src/main.rs) sets the same split from firmware, for a probe
-tool that cannot write option bytes. Build it for the board, flash
-`tools/flash_split/target/riscv32imfc-ch32v307/release/flash-split` like the firmware, and reset:
-
-```bash
-(cd tools/flash_split && cargo build --release --features board-t1s-t1l-wcu6)   # or another board
-```
-
-Then leave the board powered for a few seconds: it waits two seconds, then rewrites the option
-bytes, and a reset in the middle of the rewrite leaves them erased, which turns read protection on.
-The LED gives the result: slow blink, the split was already set; fast blink, it is written: reset the
-board, then flash the firmware; steady, it failed.
+A probe tool that cannot write option bytes sets the split with
+[`tools/flash_split`](tools/flash_split/README.md).
 
 Without a probe, the chip's own USB bootloader takes the firmware: plug the USB in while holding
 BOOT0, then write a binary image with [wchisp](https://github.com/ch32-rs/wchisp) (its README gives
