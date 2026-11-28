@@ -1,0 +1,23 @@
+# Sets the option bytes to the 192 KiB Flash / 128 KiB RAM split the firmware needs.
+[package]
+name = "flash-split"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ch32-metapac = { version = "=0.1.2", features = ["rt"] }
+qingke = { version = "=0.8.2", features = ["v4f", "critical-section-impl", "unsafe-trust-wch-atomics"] }
+qingke-rt = { version = "=0.8.2", features = ["v4f"] }
+
+[features]
+# The board: its chip, and the LED that shows the result.
+board-t1s-t1l-wcu6 = ["ch32-metapac/ch32v307wcu6"]
+board-devkit-vct6 = ["ch32-metapac/ch32v307vct6"]
+board-t1s-10base-t-wcu6 = ["ch32-metapac/ch32v307wcu6"]
+
+[profile.release]
+debug = true
+opt-level = "s"
+
+[workspace]

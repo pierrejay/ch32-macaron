@@ -1,0 +1,17 @@
+[build]
+target = "targets/riscv32imfc-ch32v307.json"
+
+[unstable]
+build-std = ["core"]
+build-std-features = ["compiler-builtins-mem"]
+json-target-spec = true
+
+
+# One build per tested combination of an application and a board: `cargo switch-t1l-t1s`.
+# The ELF lands in target/riscv32imfc-ch32v307/release/<application>.
+[alias]
+switch-t1l-t1s = "build --release --locked --features board-t1s-t1l-wcu6,t1l,t1s --bin switch-t1l-t1s"
+bridge-t1l = "build --release --locked --features board-t1s-t1l-wcu6,t1l --bin bridge-t1l"
+bridge-t1s = "build --release --locked --features board-t1s-t1l-wcu6,t1s --bin bridge-t1s"
+switch-10base-t-t1s = "build --release --locked --features board-devkit-vct6,10base-t,t1s --bin switch-10base-t-t1s"
+bridge-10base-t = "build --release --locked --features board-devkit-vct6,10base-t --bin bridge-10base-t"

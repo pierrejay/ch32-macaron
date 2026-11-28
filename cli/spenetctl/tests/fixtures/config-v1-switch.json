@@ -1,0 +1,48 @@
+{
+  "format": "spenetctl-config",
+  "settings": {
+    "switch": {
+      "mac_move_threshold_per_second": 20,
+      "ports": [
+        {
+          "forwards_to": [
+            "t1l[0]",
+            "t1s[0]"
+          ],
+          "mirrors_to": [],
+          "name": "usb"
+        },
+        {
+          "forwards_to": [
+            "usb"
+          ],
+          "mirrors_to": [],
+          "name": "t1l[0]"
+        },
+        {
+          "forwards_to": [
+            "usb"
+          ],
+          "mirrors_to": [],
+          "name": "t1s[0]"
+        }
+      ]
+    },
+    "t1l": {
+      "autoneg": true,
+      "level_vpp": "1.0",
+      "role": "auto"
+    },
+    "t1s": {
+      "plca": {
+        "burst_count": 0,
+        "burst_timer": 128,
+        "enabled": true,
+        "node_count": 2,
+        "node_id": 0,
+        "to_timer": 24
+      }
+    }
+  },
+  "version": 1
+}

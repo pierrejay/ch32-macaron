@@ -1,0 +1,11 @@
+{
+  "format": "spenetctl-config",
+  "settings": {
+    "t1l": {
+      "autoneg": true,
+      "level_vpp": "1.0",
+      "role": "auto"
+    }
+  },
+  "version": 1
+}

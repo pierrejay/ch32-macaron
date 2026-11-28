@@ -1,0 +1,16 @@
+{
+  "format": "spenetctl-config",
+  "settings": {
+    "t1s": {
+      "plca": {
+        "burst_count": 0,
+        "burst_timer": 128,
+        "enabled": true,
+        "node_count": 2,
+        "node_id": 0,
+        "to_timer": 24
+      }
+    }
+  },
+  "version": 1
+}

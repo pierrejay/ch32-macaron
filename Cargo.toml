@@ -1,0 +1,73 @@
+[package]
+name = "macaron-embassy"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Experimental CH32V307 USB / single-pair Ethernet L2 bridge"
+
+[lib]
+path = "src/lib.rs"
+
+# One entry point per application; it names no pin. The board feature says how the
+# hardware is wired (see `.cargo/config.toml` for one alias per tested combination).
+[[bin]]
+name = "switch-t1l-t1s"
+path = "src/bin/switch_t1l_t1s.rs"
+required-features = ["t1l", "t1s"]
+
+[[bin]]
+name = "switch-10base-t-t1s"
+path = "src/bin/switch_10base_t_t1s.rs"
+required-features = ["10base-t", "t1s"]
+
+[[bin]]
+name = "bridge-t1l"
+path = "src/bin/bridge_t1l.rs"
+required-features = ["t1l"]
+
+[[bin]]
+name = "bridge-t1s"
+path = "src/bin/bridge_t1s.rs"
+required-features = ["t1s"]
+
+[[bin]]
+name = "bridge-10base-t"
+path = "src/bin/bridge_10base_t.rs"
+required-features = ["10base-t"]
+
+[features]
+default = []
+# Boards, exactly one: the chip, and in src/board/ the pinout, clock source and LED.
+board-t1s-t1l-wcu6 = ["ch32-hal/ch32v307wcu6", "term-relay"]
+board-devkit-vct6 = ["ch32-hal/ch32v307vct6"]
+board-t1s-10base-t-wcu6 = ["ch32-hal/ch32v307wcu6", "term-relay"]
+# Ports, one (a bridge) or two (a switch).
+# 10BASE-T1L: DP83TD510E PHY on the MAC's RMII interface.
+t1l = ["mac-port", "ch32-hal/flash-standard-mode"]
+# 10BASE-T1S: NCN26010 MAC-PHY on SPI.
+t1s = ["ch32-hal/flash-standard-mode", "ch32-hal/exti"]
+# 10BASE-T: the CH32V307 built-in PHY on the MAC.
+10base-t = ["mac-port", "ch32-hal/flash-standard-mode"]
+# Fitted on the board: the T1S termination relay.
+term-relay = []
+# The MAC port, whatever its PHY.
+mac-port = ["dep:embassy-net-driver"]
+
+[dependencies]
+embassy-net-driver = { version = "=0.2.0", optional = true }
+embassy-usb = { path = "vendor/embassy-usb", version = "=0.6.0" }
+embassy-futures = "=0.1.2"
+embassy-sync = "=0.8.0"
+critical-section = "=1.2.0"
+ch32-hal = { path = "vendor/ch32-hal", default-features = false, features = ["embassy", "rt"] }
+embassy-executor = { version = "=0.10.0", features = ["executor-thread", "platform-spin"] }
+embassy-time = "=0.5.1"
+qingke = "=0.8.2"
+qingke-rt = "=0.8.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = 2
+panic = "abort"

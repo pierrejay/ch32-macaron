@@ -1,0 +1,23 @@
+[package]
+name = "macaron-native"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[features]
+# The firmware's ports; build.rs derives the switch and the relay from them, as the firmware does.
+t1l = ["mac-port", "flash-standard-mode"]
+t1s = ["flash-standard-mode"]
+10base-t = ["mac-port", "flash-standard-mode"]
+term-relay = []
+mac-port = []
+# Match the production HAL's cfg when its pure source is included natively.
+flash-standard-mode = []
+[workspace]
+[dependencies]
+embassy-net-driver = "=0.2.0"
+embassy-usb-driver = "=0.2.2"
+embassy-sync = "=0.8.0"
+embassy-futures = "=0.1.2"
+embassy-usb = { path = "../../vendor/embassy-usb" }
+critical-section = { version = "=1.2.0", features = ["std"] }
+embassy-time = { version = "=0.5.1", features = ["std", "generic-queue-64"] }
