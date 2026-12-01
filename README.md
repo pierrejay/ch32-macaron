@@ -228,14 +228,14 @@ plain dependencies once upstream has the fixes.
   wake-up no longer panic; full-speed fallback. The address is set after the SET_ADDRESS status
   stage: merged upstream (#260). A rewrite of the driver is open upstream (#266).
 - **Ethernet MAC:** ch32-hal's driver as rewritten upstream (#256, `e02fd620`), with fixes and
-  additions proposed upstream, one commit each in this repository's history: bounded PHY reset
-  and PLL3 waits, the FCS of frames with a length field kept in RMII, a MAC reset when the TX DMA
-  leaves its ring; RMII without MDIO and MDC, promiscuous mode kept across resets, receiving
-  without a free TX descriptor, missed-frame and reset counts, a reset on request, and 1518-byte
-  frames. Not yet proposed upstream: the built-in PHY links half duplex to a partner that does not
-  auto-negotiate, and a PHY that does not answer reads as no link.
+  additions merged upstream since (#285 to #292, #306): bounded PHY reset and PLL3 waits, the FCS
+  of frames with a length field kept in RMII, a MAC reset when the TX DMA leaves its ring; RMII
+  without MDIO and MDC, promiscuous mode kept across resets, receiving without a free TX
+  descriptor, missed-frame and reset counts, and 1518-byte frames. Not in ch32-hal yet: a reset on
+  request, the built-in PHY linking half duplex to a partner that does not auto-negotiate, and a
+  PHY that does not answer read as no link.
 - **Clocks and time:** bounded HSE and PLL start-up waits; a SysTick `now()` without 64-bit
-  division: merged upstream (#269).
+  division: merged upstream (#296, #269).
 - **DMA, SPI and Flash:** a DMA transfer error no longer panics, SPI word waits are bounded, and the
   settings are written with the Flash in standard read mode.
 
